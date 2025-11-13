@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bus Ticket - {{ booking.booking_ref }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 20px; }
+    .ticket { background: white; max-width: 800px; margin: auto; border: 1px solid #ddd; padding: 30px; border-radius: 8px; }
+    h2 { text-align: center; color: rgb(241, 90, 42); }
+    .info, .passengers { margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+    .footer { text-align: center; margin-top: 30px; font-size: 0.9em; color: #777; }
+    .print-btn { background: rgb(241, 90, 42); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="ticket">
+    <h2>Bus Ticket Confirmation</h2>
+    <div class="info">
+      <p><strong>Booking Reference:</strong> {{ booking.booking_ref }}</p>
+      <p><strong>Route:</strong> {{ booking.from_city }} → {{ booking.to_city }}</p>
+      <p><strong>Travel Date:</strong> {{ booking.travel_date }}</p>
+      <p><strong>Status:</strong> {{ booking.status }}</p>
+      <p><strong>Free Cancellation:</strong> {{ "Yes" if booking.free_cancellation else "No" }}</p>
+      <p><strong>Total Fare:</strong> ₹{{ "%.2f"|format(booking.total_amount) }}</p>
+    </div>
+
+    <div class="passengers">
+      <h3>Passenger Details</h3>
+      <table>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Seat</th>
+          <th>Contact</th>
+          <th>Email</th>
+        </tr>
+        {% for p in passengers %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.age }}</td>
+          <td>{{ p.gender.title() }}</td>
+          <td>{{ p.seat_no }}</td>
+          <td>{{ p.contact }}</td>
+          <td>{{ p.email }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="footer">
+      <button class="print-btn" onclick="window.print()">🖨️ Print Ticket</button>
+      <p>Thank you for booking with <strong>Wonderbus</strong> 🚍</p>
+    </div>
+  </div>
+</body>
+</html>

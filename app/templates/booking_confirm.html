@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto my-12 p-6 bg-white rounded-lg shadow">
+  <h2 class="text-2xl font-semibold mb-2">Booking Confirmed</h2>
+  <p class="text-sm text-slate-600 mb-4">Thank you — your tickets are confirmed.</p>
+
+  <div class="mb-4">
+    <strong>Booking Reference:</strong>
+    <span class="ml-2 text-red-600 font-medium">{{ booking.booking_ref }}</span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 mb-6">
+    <div><strong>From</strong><div class="text-slate-700">{{ booking.from_city }}</div></div>
+    <div><strong>To</strong><div class="text-slate-700">{{ booking.to_city }}</div></div>
+    <div><strong>Travel Date</strong><div class="text-slate-700">{{ booking.travel_date.strftime('%d-%m-%Y') if booking.travel_date else '' }}</div></div>
+    <div><strong>Total Amount</strong><div class="text-slate-700">₹ {{ '%.2f'|format(booking.total_amount or 0) }}</div></div>
+  </div>
+
+  <h3 class="font-semibold mb-2">Passengers</h3>
+  <div class="space-y-3">
+    {% for p in passengers %}
+    <div class="p-3 border rounded-md">
+      <div class="flex justify-between">
+        <div>
+          <div class="font-medium">{{ p.name }}</div>
+          <div class="text-sm text-slate-600">Age: {{ p.age }} • Gender: {{ p.gender }}</div>
+        </div>
+        <div class="text-right">
+          <div class="text-sm text-slate-700">Seat No: <span class="font-bold">{{ p.seat_no }}</span></div>
+          <div class="text-sm text-slate-700">Fare: ₹ {{ '%.2f'|format(p.fare or 0) }}</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+
+
+  <div class="mt-6 flex gap-3">
+    <a href="/" class="px-4 py-2 bg-slate-100 rounded">Back to Home</a>
+    <a href="/print/{{ booking.booking_ref }}" class="px-4 py-2 bg-orange-600 text-white rounded">Print Ticket</a>
+  </div>
+</div>
+{% endblock %}

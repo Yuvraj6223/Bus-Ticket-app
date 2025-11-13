@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title or "WonderBus" }}</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js -->
+  <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <!-- Flowbite (optional for modals/datepickers) -->
+  <script src="https://unpkg.com/flowbite@1.6.5/dist/flowbite.js"></script>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="bg-white border-b sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+      <!-- Logo + Navigation -->
+      <div class="flex items-center gap-4">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/static/img/img.png" alt="logo" class="h-20 w-auto" onerror="this.style.display='none'">
+          <span class="text-lg font-semibold">WonderBus</span>
+        </a>
+
+        <nav class="hidden md:flex gap-6 text-sm text-slate-600">
+          <a href="/" class="hover:text-red-600">Bus tickets</a>
+          <a href="/admin" class="hover:text-red-600">Admin</a>
+        </nav>
+      </div>
+
+      <!-- Right section (Login/Admin buttons) -->
+      <div class="flex items-center gap-3">
+  {% if request.session.get('user_logged_in') %}
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-slate-600">🚍 {{ request.session.get('user_name') or request.session.get('user_phone') }}</span>
+      <a href="/user/logout" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Logout</a>
+    </div>
+  {% elif request.session.get('admin_logged_in') %}
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-slate-600">👨‍💼 Admin</span>
+      <a href="/admin" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded">Dashboard</a>
+      <a href="/admin/logout" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">Logout</a>
+    </div>
+  {% else %}
+    <div class="flex items-center gap-3">
+      <a href="/login-choice" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded">Login / OTP</a>
+    </div>
+  {% endif %}
+</div>
+  </header>
+
+  <!-- Main -->
+  <main class="min-h-[70vh]">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-sm text-slate-500 text-center">
+      © 2025 VRL Travels Demo. Built with ❤️ — redBus inspired UI.
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <div class="flex flex-col md:flex-row gap-6">
+    <!-- seat area -->
+    <div class="flex-1 bg-white p-6 rounded shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold">
+            Select Seats • {{ travel_date }}
+          </h3>
+          <p class="text-sm text-slate-500">
+            Route: {{ from_city }} → {{ to_city }}<br>
+            Driver Cabin at front • Select up to 5 seats
+          </p>
+        </div>
+        <div class="text-sm text-slate-500">
+          Legend:
+          <span class="inline-block w-4 h-4 bg-white border ml-2 mr-1 align-middle"></span>Available
+          <span class="inline-block w-4 h-4 bg-pink-200 ml-3 mr-1 align-middle"></span>Female-only
+          <span class="inline-block w-4 h-4 bg-slate-300 ml-3 mr-1 align-middle"></span>Booked
+          <span class="inline-block w-4 h-4 bg-emerald-200 ml-3 mr-1 align-middle"></span>Selected
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <!-- seat grid -->
+        <div class="space-y-4">
+          {% set total = seats|length %}
+          {% for row in range(0, total//4) %}
+            <div class="flex items-center gap-4">
+              <!-- left pair -->
+              <div class="flex flex-col gap-3">
+                {% for c in [0,1] %}
+                  {% set idx = row*4 + c %}
+                  {% set seat = seats[idx] %}
+                  <button
+                    class="seat-button w-28 h-14 rounded border flex flex-col items-center justify-center text-sm transition"
+                    data-seat="{{ seat.seat_no }}"
+                    data-price="{{ seat.price }}"
+                    data-booked="{{ '1' if seat.is_booked else '0' }}">
+                    <div>₹{{ seat.price|int }}</div>
+                    <div class="text-xs">S{{ seat.seat_no }}</div>
+                  </button>
+                {% endfor %}
+              </div>
+
+              <!-- aisle spacer -->
+              <div class="w-6"></div>
+
+              <!-- right pair -->
+              <div class="flex flex-col gap-3">
+                {% for c in [2,3] %}
+                  {% set idx = row*4 + c %}
+                  {% set seat = seats[idx] %}
+                  <button
+                    class="seat-button w-28 h-14 rounded border flex flex-col items-center justify-center text-sm transition"
+                    data-seat="{{ seat.seat_no }}"
+                    data-price="{{ seat.price }}"
+                    data-booked="{{ '1' if seat.is_booked else '0' }}">
+                    <div>₹{{ seat.price|int }}</div>
+                    <div class="text-xs">S{{ seat.seat_no }}</div>
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- summary -->
+    <div class="w-80">
+      <div class="bg-white p-4 rounded shadow sticky top-24">
+        <h4 class="font-semibold">Selected Seats</h4>
+        <div id="selected-list" class="mt-3 text-sm text-slate-600">No seats selected</div>
+        <div id="total" class="mt-4 text-lg font-semibold">Total: ₹0</div>
+        <div class="mt-4">
+          <button id="open-passenger-modal" class="w-full py-2 bg-emerald-600 text-white rounded" disabled>Proceed to Book</button>
+        </div>
+        <div class="mt-4 text-xs text-slate-500">
+          Free cancellation option available at booking step.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Passenger Modal -->
+<div id="passenger-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-2xl w-[700px] max-w-full overflow-hidden">
+    <div class="flex justify-between items-center px-6 py-4 border-b bg-gradient-to-r from-red-600 to-rose-500 text-white">
+      <h3 class="text-lg font-semibold">Passenger Details</h3>
+      <button id="close-modal" class="text-white text-xl hover:scale-110 transition">✕</button>
+    </div>
+
+    <form id="passenger-form" class="p-6 space-y-6">
+      <div id="passenger-rows" class="space-y-5"></div>
+
+      <div class="flex items-center justify-between">
+        <label class="flex items-center gap-2 text-sm text-slate-600">
+          <input type="checkbox" id="free-cancel" class="accent-red-600">
+          Free cancellation available
+        </label>
+        <button type="submit"
+          class="px-6 py-2 bg-gradient-to-r from-red-600 to-rose-500 text-white rounded-lg font-semibold hover:shadow-lg transition">
+          Confirm & Pay
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ✅ Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const seatButtons = [...document.querySelectorAll('.seat-button')];
+  const selected = [];
+  const maxSelect = 5;
+  const from_city = "{{ from_city }}";
+  const to_city = "{{ to_city }}";
+  const travel_date = "{{ travel_date }}";
+  const openModalBtn = document.getElementById('open-passenger-modal');
+  const modal = document.getElementById('passenger-modal');
+  const passengerRows = document.getElementById('passenger-rows');
+  const selectedList = document.getElementById('selected-list');
+  const totalDiv = document.getElementById('total');
+
+  function showToast(msg, type='error') {
+    const existing = document.getElementById('toast');
+    if (existing) existing.remove();
+    const toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.className = `fixed bottom-6 right-6 px-4 py-2 rounded-md shadow-lg text-white text-sm z-50 ${
+      type === 'success' ? 'bg-emerald-600' : 'bg-red-600'
+    }`;
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+  }
+
+  seatButtons.forEach(btn => {
+    const booked = btn.dataset.booked === "1";
+    if (booked) {
+      btn.classList.add('bg-slate-200','cursor-not-allowed');
+      btn.disabled = true;
+    } else {
+      btn.addEventListener('click', async () => {
+        const seat_no = parseInt(btn.dataset.seat);
+        const idx = selected.findIndex(s => s.seat_no === seat_no);
+        if (idx === -1) {
+          if (selected.length >= maxSelect) return showToast('Max 5 seats per booking');
+          const token = 'client-' + Math.random().toString(36).slice(2,8);
+          const form = new FormData();
+          form.append('travel_date', travel_date);
+          form.append('seat_no', seat_no);
+          form.append('token', token);
+          const res = await fetch('/lock-seat', { method: 'POST', body: form });
+          if (res.status === 200) {
+            selected.push({ seat_no, price: parseFloat(btn.dataset.price), token });
+            btn.classList.add('bg-emerald-100','border-emerald-500');
+          } else {
+            const data = await res.json();
+            showToast(data.message || 'Seat locked by someone else');
+          }
+        } else {
+          const item = selected[idx];
+          const uf = new FormData();
+          uf.append('travel_date', travel_date);
+          uf.append('seat_no', seat_no);
+          uf.append('token', item.token);
+          await fetch('/unlock-seat', { method: 'POST', body: uf });
+          selected.splice(idx, 1);
+          btn.classList.remove('bg-emerald-100','border-emerald-500');
+        }
+        refreshSummary();
+      });
+    }
+  });
+
+  function refreshSummary() {
+    if (selected.length === 0) {
+      selectedList.innerText = 'No seats selected';
+      openModalBtn.disabled = true;
+    } else {
+      selectedList.innerHTML = selected.map(s => `Seat ${s.seat_no} — ₹${s.price}`).join('<br>');
+      openModalBtn.disabled = false;
+    }
+    totalDiv.innerText = 'Total: ₹' + selected.reduce((a, s) => a + s.price, 0);
+  }
+
+  openModalBtn.addEventListener('click', () => {
+    passengerRows.innerHTML = '';
+    selected.forEach(s => {
+      passengerRows.insertAdjacentHTML('beforeend', `
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3 relative">
+          <div class="absolute top-2 right-3 text-xs text-slate-500">Seat ${s.seat_no}</div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div>
+              <label class="text-xs text-slate-500">Name</label>
+              <input name="name" data-seat="${s.seat_no}" class="w-full border rounded px-2 py-1" required />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Age</label>
+              <input name="age" data-seat="${s.seat_no}" type="number" min="1" class="w-full border rounded px-2 py-1" required />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Gender</label>
+              <select name="gender" data-seat="${s.seat_no}" class="w-full border rounded px-2 py-1" required>
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Contact</label>
+              <input name="contact" data-seat="${s.seat_no}" class="w-full border rounded px-2 py-1" placeholder="Phone" required />
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs text-slate-500">Email</label>
+              <input name="email" data-seat="${s.seat_no}" type="email" class="w-full border rounded px-2 py-1" placeholder="Email" required />
+            </div>
+          </div>
+        </div>
+      `);
+    });
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  });
+
+  document.getElementById('close-modal').addEventListener('click', () => {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  });
+
+  // Booking form
+  document.getElementById('passenger-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const passengers = selected.map(s => ({
+      name: document.querySelector(`input[name="name"][data-seat="${s.seat_no}"]`).value.trim(),
+      age: parseInt(document.querySelector(`input[name="age"][data-seat="${s.seat_no}"]`).value),
+      gender: document.querySelector(`select[name="gender"][data-seat="${s.seat_no}"]`).value.toLowerCase(),
+      seat_no: s.seat_no,
+      contact: document.querySelector(`input[name="contact"][data-seat="${s.seat_no}"]`).value.trim(),
+      email: document.querySelector(`input[name="email"][data-seat="${s.seat_no}"]`).value.trim()
+    }));
+    const freeCancellation = document.getElementById('free-cancel').checked;
+
+    const form = new FormData();
+    form.append('from_city', from_city);
+    form.append('to_city', to_city);
+    form.append('travel_date', travel_date);
+    form.append('passengers_json', JSON.stringify({ passengers }));
+    form.append('free_cancellation', freeCancellation ? 'true' : 'false');
+
+    const res = await fetch('/book', { method: 'POST', body: form });
+    if (res.redirected) window.location = res.url;
+    else {
+      const html = await res.text();
+      document.open(); document.write(html); document.close();
+    }
+  });
+
+  window.addEventListener('beforeunload', async () => {
+    for (const s of selected) {
+      const uf = new FormData();
+      uf.append('travel_date', travel_date);
+      uf.append('seat_no', s.seat_no);
+      uf.append('token', s.token);
+      await fetch('/unlock-seat', { method: 'POST', body: uf });
+    }
+  });
+
+  refreshSummary();
+});
+</script>
+{% endblock %}

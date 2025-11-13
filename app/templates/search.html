@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <h2 class="text-xl font-semibold mb-4">Available Buses — {{ request.query_params.get('from_city') or 'Bangalore' }} → {{ request.query_params.get('to_city') or 'Hubli' }}</h2>
+
+  <!-- simple list -->
+  <div class="space-y-4">
+    <!-- example one -->
+    <div class="bg-white rounded shadow p-4 flex justify-between items-center">
+      <div>
+        <div class="font-semibold">VRL Travels — Sleeper AC</div>
+        <div class="text-sm text-slate-500">Dep: 22:00 — Arr: 05:00 • 8h</div>
+        <div class="text-sm text-slate-500">Boarding: MG Road • Drop: Hubli Bus Stand</div>
+      </div>
+      <div class="text-right">
+        <div class="text-lg font-semibold">₹1300</div>
+        <a href="/seatmap?travel_date={{ request.query_params.get('travel_date') }}" class="mt-2 inline-block px-4 py-2 bg-emerald-600 text-white rounded">Select Seats</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

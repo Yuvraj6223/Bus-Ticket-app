@@ -1,0 +1,20 @@
+/* style.css - additional styles */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+header img { display: inline-block; }
+.seat-button { transition: transform .12s ease, box-shadow .12s ease; }
+.seat-button:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(2,6,23,0.06); }
+#passenger-modal { align-items: center; justify-content: center; }
+/* Toast transition */
+#toast { animation: fadeInOut 2.5s ease-in-out; }
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(20px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(20px); }
+}
+
+@media (max-width: 640px) {
+  #from_city, #to_city, #travel_date {
+    text-align: center;
+  }
+}

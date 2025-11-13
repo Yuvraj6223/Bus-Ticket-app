@@ -1,0 +1,131 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <h1 class="text-2xl font-bold mb-6 text-rose-600">🧾 Admin Dashboard</h1>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-4 text-center border-t-4 border-rose-600">
+      <h3 class="text-gray-500 text-sm">Total Bookings</h3>
+      <p class="text-2xl font-bold mt-1">{{ summary.total_bookings }}</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4 text-center border-t-4 border-emerald-600">
+      <h3 class="text-gray-500 text-sm">Active Bookings</h3>
+      <p class="text-2xl font-bold mt-1">{{ summary.active_bookings }}</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4 text-center border-t-4 border-yellow-500">
+      <h3 class="text-gray-500 text-sm">Cancelled</h3>
+      <p class="text-2xl font-bold mt-1">{{ summary.cancelled_bookings }}</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4 text-center border-t-4 border-blue-600">
+      <h3 class="text-gray-500 text-sm">Total Revenue</h3>
+      <p class="text-2xl font-bold mt-1">₹{{ "%.2f"|format(summary.total_revenue) }}</p>
+    </div>
+  </div>
+
+    <!-- Analytics Chart -->
+<div class="bg-white rounded-lg shadow p-6 mb-10">
+  <h4 class="font-semibold">🧾 Booking & Revenue Trends</h4>
+<div class="bg-white rounded shadow p-4 mt-2">
+  <canvas id="bookingChart" height="120"></canvas>
+</div>
+</div>
+
+  <!-- Recent Bookings Table -->
+  <div class="bg-white rounded-lg shadow overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+      <h2 class="text-lg font-semibold text-gray-800">Recent Bookings</h2>
+      <span class="text-sm text-gray-500">Latest 50 records</span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm text-left">
+        <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+          <tr>
+            <th class="px-6 py-3">Ref</th>
+            <th class="px-6 py-3">Route</th>
+            <th class="px-6 py-3">Date</th>
+            <th class="px-6 py-3">Passengers</th>
+            <th class="px-6 py-3">Status</th>
+            <th class="px-6 py-3">Fare</th>
+            <th class="px-6 py-3">Booked On</th>
+            <th class="px-6 py-3">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {% for b in bookings %}
+          <tr class="hover:bg-gray-50 transition">
+            <td class="px-6 py-3 font-mono text-rose-600">{{ b.ref }}</td>
+            <td class="px-6 py-3">{{ b.from_city }} → {{ b.to_city }}</td>
+            <td class="px-6 py-3">{{ b.travel_date }}</td>
+            <td class="px-6 py-3 text-center">{{ b.passenger_count }}</td>
+            <td class="px-6 py-3">
+              {% if b.status == "Confirmed" %}
+                <span class="px-2 py-1 text-xs bg-emerald-100 text-emerald-700 rounded">Confirmed</span>
+              {% elif b.status == "Cancelled" %}
+                <span class="px-2 py-1 text-xs bg-rose-100 text-rose-700 rounded">Cancelled</span>
+              {% else %}
+                <span class="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded">{{ b.status }}</span>
+              {% endif %}
+            </td>
+            <td class="px-6 py-3">₹{{ "%.2f"|format(b.total_amount) }}</td>
+            <td class="px-6 py-3 text-gray-500 text-xs">
+              {{ b.created_at }}
+            </td>
+            <td class="px-6 py-3">
+              <a href="/booking-confirm?booking_ref={{ b.ref }}"
+                 class="text-blue-600 hover:underline">View</a> |
+              <a href="/print/{{ b.ref }}"
+                 target="_blank"
+                 class="text-rose-600 hover:underline">Print</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" class="text-center py-4 text-gray-400">No bookings found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const chartData = {{ bookings | tojson | safe }};
+  const ctx = document.getElementById('bookingChart').getContext('2d');
+
+  // Prepare data
+  const labels = chartData.map(b => b.travel_date);
+  const data = chartData.map(b => b.total_amount);
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Revenue (₹)',
+        data: data,
+        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { beginAtZero: true, title: { display: true, text: 'Revenue (₹)' } },
+        x: { title: { display: true, text: 'Travel Date' } }
+      },
+      plugins: {
+        legend: { display: false },
+        title: { display: true, text: 'Bookings Over Time', font: { size: 16 } }
+      }
+    }
+  });
+</script>
+
+
+{% endblock %}

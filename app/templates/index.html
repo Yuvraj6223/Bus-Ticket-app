@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden">
+  <!-- Background Image (full-width, properly fitted like redBus) -->
+  <div class="relative h-[350px] md:h-[450px] lg:h-[480px] w-full overflow-hidden">
+    <img
+      src="/static/img/img_1.png"
+      alt="Bus in countryside"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+  </div>
+
+  <!-- Gradient overlay for slight depth -->
+  <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent"></div>
+
+  <!-- Centered content -->
+  <div
+    class="absolute inset-0 flex flex-col justify-center items-center text-center px-4 sm:px-6"
+  >
+    <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-snug drop-shadow-lg">
+      India’s No.1 online bus ticket booking site
+    </h1>
+    <p
+      class="text-white/90 mt-2 sm:mt-3 text-sm sm:text-base md:text-lg font-medium drop-shadow-md"
+    >
+      Fast, reliable bus tickets with seat selection and instant confirmation.
+    </p>
+
+    <!-- Search Box (floating style like redBus) -->
+    <div
+      class="mt-6 sm:mt-8 bg-white rounded-2xl shadow-xl flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 px-5 py-5 border border-slate-100 w-[90%] max-w-[750px]"
+    >
+      <input
+        type="text"
+        id="from_city"
+        class="border border-slate-300 rounded-md px-3 py-2 w-full sm:w-40 md:w-48 text-sm focus:ring-2 focus:ring-red-400 outline-none placeholder-gray-500"
+        placeholder="From"
+      />
+      <input
+        type="text"
+        id="to_city"
+        class="border border-slate-300 rounded-md px-3 py-2 w-full sm:w-40 md:w-48 text-sm focus:ring-2 focus:ring-red-400 outline-none placeholder-gray-500"
+        placeholder="To"
+      />
+      <input
+        type="date"
+        id="travel_date"
+        class="border border-slate-300 rounded-md px-3 py-2 w-full sm:w-36 md:w-44 text-sm focus:ring-2 focus:ring-red-400 outline-none"
+      />
+      <label class="flex items-center gap-2 text-sm text-slate-600 whitespace-nowrap">
+        <input type="checkbox" id="women_only" class="accent-red-600" />
+        Booking for women
+      </label>
+      <button
+        onclick="searchBus()"
+        class="bg-[rgb(241,90,42)] hover:bg-orange-700 text-white rounded-full px-6 py-2 w-full sm:w-auto font-semibold transition shadow-md hover:shadow-lg"
+      >
+        Search buses
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- content / promotions -->
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="font-semibold mb-2">Safe & Secure</h3>
+      <p class="text-sm text-slate-600">Easy online payments and ticket confirmation.</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="font-semibold mb-2">Large Network</h3>
+      <p class="text-sm text-slate-600">Multiple operators and routes to choose from.</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="font-semibold mb-2">Customer Support</h3>
+      <p class="text-sm text-slate-600">24/7 support for your bookings.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function searchBus() {
+  const from = document.getElementById('from_city').value.trim();
+  const to = document.getElementById('to_city').value.trim();
+  const date = document.getElementById('travel_date').value;
+  const womenOnly = document.getElementById('women_only').checked ? 'on' : '';
+  if (!from || !to || !date) {
+    alert('Please fill all fields');
+    return;
+  }
+  window.location.href = `/seatmap?from_city=${from}&to_city=${to}&travel_date=${date}${womenOnly ? '&women_only=on' : ''}`;
+}
+</script>
+
+{% endblock %}
