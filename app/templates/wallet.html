@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-slate-800 mb-3">My Wallet</h1>
+    <p class="text-slate-600 text-lg">Manage your wallet balance and transactions</p>
+  </div>
+
+  <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl shadow-lg p-8 mb-8 text-white">
+    <div class="text-center">
+      <p class="text-slate-200 mb-2">Available Balance</p>
+      <p class="text-5xl font-bold mb-6">₹{{ "%.2f"|format(wallet_balance) }}</p>
+      <button class="bg-white text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+        Add Money
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+    <h2 class="text-2xl font-bold mb-6">Recent Transactions</h2>
+    <div class="text-center py-12">
+      <div class="text-4xl mb-4">💳</div>
+      <p class="text-slate-600">No transactions yet</p>
+      <p class="text-sm text-slate-500 mt-2">Your transaction history will appear here</p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+      <div class="text-4xl mb-3">💰</div>
+      <h3 class="font-bold text-slate-800 mb-2">Add Money</h3>
+      <p class="text-sm text-slate-600 mb-4">Top up your wallet instantly</p>
+      <button class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-colors">
+        Add Now
+      </button>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+      <div class="text-4xl mb-3">📊</div>
+      <h3 class="font-bold text-slate-800 mb-2">Transaction History</h3>
+      <p class="text-sm text-slate-600 mb-4">View all your transactions</p>
+      <button class="bg-gray-200 text-slate-800 px-6 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+        View History
+      </button>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+      <div class="text-4xl mb-3">🎁</div>
+      <h3 class="font-bold text-slate-800 mb-2">Rewards</h3>
+      <p class="text-sm text-slate-600 mb-4">Check your reward points</p>
+      <button class="bg-gray-200 text-slate-800 px-6 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+        View Rewards
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-8 bg-blue-50 border-l-4 border-blue-400 p-6 rounded-lg">
+    <h3 class="font-bold text-slate-800 mb-2">Wallet Benefits</h3>
+    <ul class="text-sm text-slate-700 space-y-1">
+      <li>• Instant refunds to wallet</li>
+      <li>• Faster checkout process</li>
+      <li>• Exclusive wallet-only offers</li>
+      <li>• Secure and convenient payments</li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}
+

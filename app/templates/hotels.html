@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-slate-800 mb-3">Book Hotels</h1>
+    <p class="text-slate-600 text-lg">Find the perfect stay for your journey</p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+    <form method="GET" action="#" class="grid md:grid-cols-4 gap-6">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">City</label>
+        <input
+          type="text"
+          placeholder="Enter city name"
+          class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Check-in</label>
+        <input
+          type="date"
+          class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Check-out</label>
+        <input
+          type="date"
+          class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div class="flex items-end">
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-colors"
+        >
+          Search Hotels
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-xl shadow-md">
+      <div class="text-4xl mb-3">🏨</div>
+      <h3 class="text-xl font-bold mb-2">Wide Selection</h3>
+      <p class="text-slate-600">Choose from thousands of hotels across India</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-md">
+      <div class="text-4xl mb-3">💰</div>
+      <h3 class="text-xl font-bold mb-2">Best Prices</h3>
+      <p class="text-slate-600">Competitive rates with exclusive deals</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-md">
+      <div class="text-4xl mb-3">⭐</div>
+      <h3 class="text-xl font-bold mb-2">Verified Reviews</h3>
+      <p class="text-slate-600">Real guest reviews and ratings</p>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-lg">
+    <div class="flex items-start">
+      <div class="text-2xl mr-4">ℹ️</div>
+      <div>
+        <h3 class="font-bold text-slate-800 mb-2">Coming Soon</h3>
+        <p class="text-slate-700">Hotel booking feature is currently under development. We're partnering with top hotel chains to bring you the best deals!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+

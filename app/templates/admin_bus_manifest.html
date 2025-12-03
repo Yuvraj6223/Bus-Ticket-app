@@ -1,10 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-5xl mx-auto bg-white p-6 mt-6 rounded shadow">
+
+  <h2 class="text-xl font-semibold mb-4">
+    Passenger Manifest — {{ bus.bus_number }} ({{ bus.route_from }} → {{ bus.route_to }})
+  </h2>
+
+  <table class="w-full border">
+    <tr class="bg-slate-100">
+      <th class="p-2">Passenger</th>
+      <th class="p-2">Seat</th>
+      <th class="p-2">Age</th>
+      <th class="p-2">Gender</th>
+    </tr>
+
+    {% for p in passengers %}
+    <tr class="border-t">
+      <td class="p-2">{{ p.name }}</td>
+      <td class="p-2">{{ p.seat_no }}</td>
+      <td class="p-2">{{ p.age }}</td>
+      <td class="p-2">{{ p.gender }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</div>
+
+{% endblock %}

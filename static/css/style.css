@@ -13,8 +13,67 @@ header img { display: inline-block; }
   100% { opacity: 0; transform: translateY(20px); }
 }
 
+/* Global rule to prevent orange colors in navbar */
+header nav a,
+header nav a:visited,
+header nav a:active,
+header nav a:focus,
+header nav a:link {
+  color: white !important;
+}
+header nav a:hover {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Login/Signup button - ensure white text on blue backgrounds */
+header a[href="/login"].bg-gradient-to-r,
+header a[href="/login"][class*="from-blue"],
+header a[href="/login"][class*="bg-blue"] {
+  color: white !important;
+}
+header a[href="/login"].bg-gradient-to-r:hover,
+header a[href="/login"][class*="from-blue"]:hover,
+header a[href="/login"][class*="bg-blue"]:hover {
+  color: white !important;
+}
+/* For buttons with white background, keep blue text */
+header a[href="/login"].bg-white {
+  color: rgb(37, 99, 235) !important; /* blue-600 */
+}
+header a[href="/login"].bg-white:hover {
+  color: rgb(29, 78, 216) !important; /* blue-700 */
+}
+
+/* Dropdown menu styles */
+.dropdown:hover .dropdown-menu,
+.dropdown.active .dropdown-menu {
+  display: block;
+  animation: fadeIn 0.2s ease-in-out;
+}
+.dropdown-menu {
+  display: none;
+  z-index: 1000;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile menu toggle */
+.mobile-menu {
+  display: none;
+}
+.mobile-menu.active {
+  display: block;
+}
+
 @media (max-width: 640px) {
   #from_city, #to_city, #travel_date {
     text-align: center;
+  }
+  
+  .dropdown-menu {
+    right: 0;
+    left: auto;
   }
 }

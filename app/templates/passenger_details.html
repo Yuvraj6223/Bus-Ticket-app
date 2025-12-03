@@ -2,9 +2,110 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>$Title$</title>
+  <title>Passenger Details – WonderBus</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-$END$
+<body class="bg-slate-100">
+
+<header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-4 shadow-lg">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+    <h1 class="text-2xl font-bold">WonderBus</h1>
+  </div>
+</header>
+
+<div class="max-w-4xl mx-auto bg-white p-6 mt-8 rounded-xl shadow">
+  <h2 class="text-2xl font-bold mb-3">Passenger details</h2>
+  <p class="text-gray-700">
+    <strong>{{ from_city }}</strong> → <strong>{{ to_city }}</strong>
+    <span class="ml-4 text-gray-500">{{ travel_date }}</span>
+  </p>
+</div>
+
+<div class="max-w-4xl mx-auto bg-white p-6 mt-6 rounded-xl shadow space-y-6">
+  <form method="POST" action="/book" id="passengerForm" class="space-y-6">
+    <input type="hidden" name="from_city" value="{{ from_city }}">
+    <input type="hidden" name="to_city" value="{{ to_city }}">
+    <input type="hidden" name="travel_date" value="{{ travel_date }}">
+    <input type="hidden" name="passengers_json" id="passengersField">
+    <input type="hidden" name="free_cancellation" value="true">
+
+    {% for seat in seat_numbers %}
+      <div class="border border-slate-200 rounded-lg p-4">
+        <div class="flex justify-between mb-3">
+          <h3 class="font-semibold">Seat {{ seat }}</h3>
+          <span class="text-sm text-slate-500">₹1300</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs text-slate-500">Name</label>
+            <input type="text" class="w-full border rounded px-2 py-1"
+                   data-seat="{{ seat }}" data-field="name" required>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500">Age</label>
+            <input type="number" min="1" class="w-full border rounded px-2 py-1"
+                   data-seat="{{ seat }}" data-field="age" required>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500">Gender</label>
+            <select class="w-full border rounded px-2 py-1"
+                    data-seat="{{ seat }}" data-field="gender" required>
+              <option value="">Select</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500">Contact</label>
+            <input type="text" class="w-full border rounded px-2 py-1"
+                   data-seat="{{ seat }}" data-field="contact" required>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs text-slate-500">Email</label>
+            <input type="email" class="w-full border rounded px-2 py-1"
+                   data-seat="{{ seat }}" data-field="email" required>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+
+    <button type="submit"
+            class="w-full py-3 rounded-lg text-white font-semibold"
+            class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 transition-all shadow-lg hover:shadow-xl">
+      Confirm &amp; Book
+    </button>
+  </form>
+</div>
+
+<script>
+  const seatNumbers = {{ seat_numbers | tojson | safe }};
+
+  document.getElementById("passengerForm").addEventListener("submit", (e) => {
+    const passengers = [];
+
+    for (const seat of seatNumbers) {
+      const fields = document.querySelectorAll(`[data-seat="${seat}"]`);
+      const data = { seat_no: seat };
+
+      fields.forEach(el => {
+        const field = el.dataset.field;
+        data[field] = el.value.trim();
+      });
+
+      if (!data.name || !data.age || !data.gender || !data.contact || !data.email) {
+        alert("Please fill all fields for seat " + seat);
+        e.preventDefault();
+        return;
+      }
+
+      data.age = parseInt(data.age, 10);
+      passengers.push(data);
+    }
+
+    document.getElementById("passengersField").value = JSON.stringify({ passengers });
+  });
+</script>
+
 </body>
 </html>

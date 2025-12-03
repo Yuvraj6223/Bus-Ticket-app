@@ -1,10 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto bg-white p-6 mt-6 rounded shadow">
+  <h2 class="text-xl font-semibold mb-4">Add Bus</h2>
+
+  <form method="post">
+    <input name="bus_number" class="border p-2 w-full mb-3" placeholder="Bus Number">
+    <input name="from_city" class="border p-2 w-full mb-3" placeholder="From City">
+    <input name="to_city" class="border p-2 w-full mb-3" placeholder="To City">
+    <input name="operator" class="border p-2 w-full mb-3" placeholder="Operator">
+    <input type="number" name="fare" class="border p-2 w-full mb-3" placeholder="Fare">
+
+    <button class="bg-red-600 text-white px-4 py-2 rounded">Save</button>
+  </form>
+</div>
+
+{% endblock %}

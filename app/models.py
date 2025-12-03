@@ -1,46 +1,68 @@
-from sqlalchemy import Column, Integer, String, Boolean, Float, Date, ForeignKey, DateTime, func
+from sqlalchemy import (
+    Column,
+    Integer,
+    String,
+    Boolean,
+    Float,
+    Date,
+    DateTime,
+    ForeignKey,
+)
 from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
 from app.db import Base
 
-# ------------------ User Table ------------------
+
+# ===========================
+#        USER MODEL
+# ===========================
 class User(Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
-    phone = Column(String(20), unique=True, nullable=False, index=True)
+    phone = Column(String(15), unique=True, nullable=False)
     name = Column(String(100), nullable=True)
-    email = Column(String(255), nullable=True)
-    created_at = Column(DateTime(timezone=False), server_default=func.now())
+    email = Column(String(100), nullable=True)
 
-    # Relationship to bookings
+    # Relationship → All bookings for this user
     bookings = relationship("Booking", back_populates="user")
 
 
-# ------------------ Booking Table ------------------
+# ===========================
+#        BOOKING MODEL
+# ===========================
 class Booking(Base):
     __tablename__ = "bookings"
 
     id = Column(Integer, primary_key=True, index=True)
-    booking_ref = Column(String(20), unique=True)
+    booking_ref = Column(String(20), unique=True, nullable=False)
+
     from_city = Column(String(50), nullable=False)
     to_city = Column(String(50), nullable=False)
     travel_date = Column(Date, nullable=False)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)  # ✅ FIXED ForeignKey
-    status = Column(String(20), default="confirmed")
+
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+
+    status = Column(String(20), default="Confirmed")
     free_cancellation = Column(Boolean, default=False)
     total_amount = Column(Float)
-    created_at = Column(DateTime(timezone=False), server_default=func.now())
 
+    # NEW → Fix your admin dashboard crash
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    # Relationships
+    user = relationship("User", back_populates="bookings")
     passengers = relationship("Passenger", back_populates="booking")
-    user = relationship("User", back_populates="bookings")  # ✅ Added back_populates
 
 
-# ------------------ Passenger Table ------------------
+# ===========================
+#     PASSENGER MODEL
+# ===========================
 class Passenger(Base):
     __tablename__ = "passengers"
 
     id = Column(Integer, primary_key=True, index=True)
-    booking_id = Column(Integer, ForeignKey("bookings.id"))  # ✅ INTEGER FOREIGN KEY
+    booking_id = Column(Integer, ForeignKey("bookings.id"))
     name = Column(String(50))
     age = Column(Integer)
     gender = Column(String(10))
@@ -53,7 +75,9 @@ class Passenger(Base):
     booking = relationship("Booking", back_populates="passengers")
 
 
-# ------------------ Seat Table ------------------
+# ===========================
+#        SEAT MODEL
+# ===========================
 class Seat(Base):
     __tablename__ = "seats"
 
@@ -61,5 +85,23 @@ class Seat(Base):
     seat_no = Column(Integer, unique=True)
     price = Column(Float)
     gender_restriction = Column(String(10), nullable=True)
+
     is_booked = Column(Boolean, default=False)
     booking_id = Column(Integer, ForeignKey("bookings.id"), nullable=True)
+
+
+# ===========================
+#        BUS MODEL
+# ===========================
+class Bus(Base):
+    __tablename__ = "buses"
+
+    id = Column(Integer, primary_key=True, index=True)
+    bus_number = Column(String(50), unique=True, nullable=False)
+
+    route_from = Column(String(100), nullable=False)
+    route_to = Column(String(100), nullable=False)
+    operator = Column(String(100), nullable=False)
+    fare = Column(Float, nullable=False)
+
+    # optional later: relationship("Booking") if one bus has multiple trips

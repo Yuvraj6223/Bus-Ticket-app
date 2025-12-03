@@ -1,0 +1,113 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-slate-800 mb-3">Customer Support</h1>
+    <p class="text-slate-600 text-lg">We're here to help you 24/7</p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+      <div class="text-4xl mb-3">📞</div>
+      <h3 class="text-xl font-bold mb-2">Call Us</h3>
+      <p class="text-slate-600 mb-3">Speak directly with our support team</p>
+      <a href="tel:+9118001234567" class="text-blue-600 font-semibold text-lg">
+        1800-123-4567
+      </a>
+      <p class="text-sm text-slate-500 mt-2">24/7 Available</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+      <div class="text-4xl mb-3">✉️</div>
+      <h3 class="text-xl font-bold mb-2">Email Us</h3>
+      <p class="text-slate-600 mb-3">Send us your queries</p>
+      <a href="mailto:support@wonderbus.com" class="text-blue-600 font-semibold">
+        support@wonderbus.com
+      </a>
+      <p class="text-sm text-slate-500 mt-2">Response within 24 hours</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+      <div class="text-4xl mb-3">💬</div>
+      <h3 class="text-xl font-bold mb-2">Live Chat</h3>
+      <p class="text-slate-600 mb-3">Chat with our agents</p>
+      <button class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-lg hover:shadow-xl">
+        Start Chat
+      </button>
+      <p class="text-sm text-slate-500 mt-2">Available 9 AM - 9 PM</p>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+    <h2 class="text-2xl font-bold mb-6">Send us a Message</h2>
+    <form method="POST" action="#" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Your Name</label>
+        <input
+          type="text"
+          required
+          class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+        <input
+          type="email"
+          required
+          class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Phone Number</label>
+        <input
+          type="tel"
+          required
+          class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Subject</label>
+        <select class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option>Booking Related</option>
+          <option>Cancellation</option>
+          <option>Refund</option>
+          <option>Technical Issue</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Message</label>
+        <textarea
+          rows="5"
+          required
+          class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-lg hover:shadow-xl"
+      >
+        Send Message
+      </button>
+    </form>
+  </div>
+
+  <div class="bg-gray-50 rounded-xl p-6">
+    <h3 class="font-bold text-slate-800 mb-4">Frequently Asked Questions</h3>
+    <div class="space-y-3">
+      <a href="/help" class="block text-blue-600 hover:underline">How do I book a bus ticket?</a>
+      <a href="/help" class="block text-blue-600 hover:underline">Can I cancel my booking?</a>
+      <a href="/help" class="block text-blue-600 hover:underline">How do I track my booking?</a>
+      <a href="/help" class="block text-blue-600 hover:underline">What payment methods are accepted?</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+

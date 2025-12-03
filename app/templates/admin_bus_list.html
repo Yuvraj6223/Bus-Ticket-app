@@ -1,10 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto p-6 bg-white rounded shadow mt-6">
+  <h2 class="text-xl font-semibold mb-4">Bus Management</h2>
+
+  <a href="/admin/bus/add" class="bg-green-600 text-white px-4 py-2 rounded">Add Bus</a>
+
+  <table class="w-full mt-4 border">
+    <tr class="bg-slate-100">
+      <th class="p-2">Bus No</th>
+      <th class="p-2">Route</th>
+      <th class="p-2">Operator</th>
+      <th class="p-2">Fare</th>
+      <th class="p-2">Actions</th>
+    </tr>
+
+    {% for b in buses %}
+    <tr class="border-t">
+      <td class="p-2">{{ b.bus_number }}</td>
+      <td class="p-2">{{ b.route_from }} → {{ b.route_to }}</td>
+      <td class="p-2">{{ b.operator }}</td>
+      <td class="p-2">₹{{ b.fare }}</td>
+      <td class="p-2">
+        <a href="/admin/bus/manifest/{{ b.id }}" class="text-blue-600">Manifest</a> |
+        <a href="/admin/bus/delete/{{ b.id }}" class="text-red-600">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% endblock %}

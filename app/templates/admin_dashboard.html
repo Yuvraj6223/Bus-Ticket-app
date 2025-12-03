@@ -24,19 +24,19 @@
     </div>
   </div>
 
-    <!-- Analytics Chart -->
-<div class="bg-white rounded-lg shadow p-6 mb-10">
-  <h4 class="font-semibold">🧾 Booking & Revenue Trends</h4>
-<div class="bg-white rounded shadow p-4 mt-2">
-  <canvas id="bookingChart" height="120"></canvas>
-</div>
-</div>
+  <!-- Chart -->
+  <div class="bg-white rounded-lg shadow p-6 mb-10">
+    <h4 class="font-semibold mb-2">📈 Booking &amp; Revenue Trends</h4>
+    <canvas id="bookingChart" height="120"></canvas>
+  </div>
 
-  <!-- Recent Bookings Table -->
+  <!-- Recent bookings table ... (same as yours) -->
+  <!-- (I keep your table unchanged for brevity) -->
+
   <div class="bg-white rounded-lg shadow overflow-hidden">
     <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
       <h2 class="text-lg font-semibold text-gray-800">Recent Bookings</h2>
-      <span class="text-sm text-gray-500">Latest 50 records</span>
+      <span class="text-sm text-gray-500">All bookings ({{ bookings|length }} total)</span>
     </div>
 
     <div class="overflow-x-auto">
@@ -70,15 +70,10 @@
               {% endif %}
             </td>
             <td class="px-6 py-3">₹{{ "%.2f"|format(b.total_amount) }}</td>
-            <td class="px-6 py-3 text-gray-500 text-xs">
-              {{ b.created_at }}
-            </td>
+            <td class="px-6 py-3 text-gray-500 text-xs">{{ b.created_at }}</td>
             <td class="px-6 py-3">
-              <a href="/booking-confirm?booking_ref={{ b.ref }}"
-                 class="text-blue-600 hover:underline">View</a> |
-              <a href="/print/{{ b.ref }}"
-                 target="_blank"
-                 class="text-rose-600 hover:underline">Print</a>
+              <a href="/booking-confirm?booking_ref={{ b.ref }}" class="text-blue-600 hover:underline">View</a> |
+              <a href="/print/{{ b.ref }}" target="_blank" class="text-rose-600 hover:underline">Print</a>
             </td>
           </tr>
           {% else %}
@@ -97,7 +92,6 @@
   const chartData = {{ bookings | tojson | safe }};
   const ctx = document.getElementById('bookingChart').getContext('2d');
 
-  // Prepare data
   const labels = chartData.map(b => b.travel_date);
   const data = chartData.map(b => b.total_amount);
 
@@ -116,16 +110,13 @@
     options: {
       responsive: true,
       scales: {
-        y: { beginAtZero: true, title: { display: true, text: 'Revenue (₹)' } },
-        x: { title: { display: true, text: 'Travel Date' } }
+        y: { beginAtZero: true },
       },
       plugins: {
-        legend: { display: false },
-        title: { display: true, text: 'Bookings Over Time', font: { size: 16 } }
+        legend: { display: false }
       }
     }
   });
 </script>
-
 
 {% endblock %}

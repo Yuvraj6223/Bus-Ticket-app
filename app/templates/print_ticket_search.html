@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-slate-800 mb-3">Print Ticket</h1>
+    <p class="text-slate-600 text-lg">Enter your booking details to print ticket</p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-lg p-8">
+    <form method="GET" action="/print" class="space-y-6" onsubmit="event.preventDefault(); const ref = document.querySelector('input[name=booking_ref]').value; if(ref) window.location.href='/print/' + ref;">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">
+          Booking Reference Number <span class="text-red-500">*</span>
+        </label>
+        <input
+          type="text"
+          name="booking_ref"
+          required
+          placeholder="Enter booking reference"
+          class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-lg hover:shadow-xl"
+      >
+        Print Ticket
+      </button>
+    </form>
+
+    <div class="mt-6 pt-6 border-t">
+      <p class="text-sm text-slate-600 text-center">
+        Logged in? 
+        <a href="/my-bookings" class="text-blue-600 hover:text-blue-700 hover:underline font-semibold">View My Bookings</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-8 bg-blue-50 border-l-4 border-blue-400 p-6 rounded-lg">
+    <h3 class="font-bold text-slate-800 mb-2">Printing Tips</h3>
+    <ul class="text-sm text-slate-700 space-y-1">
+      <li>• Keep a digital copy on your phone as backup</li>
+      <li>• Print in color for better clarity</li>
+      <li>• Show the printed ticket at the boarding point</li>
+      <li>• You can also show the ticket on your mobile device</li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,86 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-slate-800 mb-3">Help Center</h1>
+    <p class="text-slate-600 text-lg">Find answers to common questions</p>
+  </div>
+
+  <div class="space-y-4 mb-8">
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-xl font-bold mb-3 text-blue-600">How do I book a bus ticket?</h3>
+      <p class="text-slate-700">
+        To book a bus ticket, go to the homepage, enter your source and destination cities, select your travel date, and click "Search Buses". 
+        Select your preferred bus, choose seats, enter passenger details, and complete the payment.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-xl font-bold mb-3 text-blue-600">Can I cancel my booking?</h3>
+      <p class="text-slate-700">
+        Yes, you can cancel your booking through the "Cancel Ticket" page. Enter your booking reference number and phone number. 
+        Refund amount depends on cancellation policy - free cancellation bookings get 80% refund, others get 50% refund.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-xl font-bold mb-3 text-blue-600">How do I track my booking?</h3>
+      <p class="text-slate-700">
+        Visit the "Track Booking" page and enter your booking reference number and registered phone number. 
+        You'll see the current status of your booking along with all passenger details.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-xl font-bold mb-3 text-blue-600">How can I print my ticket?</h3>
+      <p class="text-slate-700">
+        Go to "Print Ticket" page, enter your booking reference number, and click print. 
+        You can also access your ticket from "My Bookings" section if you're logged in.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-xl font-bold mb-3 text-blue-600">What payment methods are accepted?</h3>
+      <p class="text-slate-700">
+        We accept all major credit/debit cards, UPI, net banking, and digital wallets. 
+        All transactions are secure and encrypted.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-xl font-bold mb-3 text-blue-600">Can I modify my booking?</h3>
+      <p class="text-slate-700">
+        Currently, modifications are not allowed. You'll need to cancel your existing booking and create a new one. 
+        We're working on adding modification features soon.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-xl font-bold mb-3 text-blue-600">What if I miss my bus?</h3>
+      <p class="text-slate-700">
+        If you miss your bus, please contact customer support immediately. 
+        Depending on the bus operator's policy, you may be able to board the next available bus or get a partial refund.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-xl font-bold mb-3 text-blue-600">How do I use promotional codes?</h3>
+      <p class="text-slate-700">
+        During checkout, you'll see a "Promo Code" field. Enter your code and click "Apply". 
+        The discount will be reflected in the final amount. Make sure to check the terms and conditions of each offer.
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-lg">
+    <h3 class="font-bold text-slate-800 mb-2">Still need help?</h3>
+    <p class="text-slate-700 mb-4">Our customer support team is available 24/7 to assist you.</p>
+    <a href="/customer-support" class="inline-block bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-colors">
+      Contact Support
+    </a>
+  </div>
+</div>
+
+{% endblock %}
+
