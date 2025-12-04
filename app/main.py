@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from app.db import Base, engine, SessionLocal
 from app.models import *
-from app.routers import auth_router, booking_router, admin_router, user_profile_router, general_pages_router, driver_router
+from app.routers import auth_router, booking_router, admin_router, user_profile_router
 from app.crud import init_seats
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, Response
@@ -35,8 +35,6 @@ app.include_router(auth_router.router)
 app.include_router(admin_router.router)
 app.include_router(booking_router.router)
 app.include_router(user_profile_router.router)
-app.include_router(general_pages_router.router)
-app.include_router(driver_router.router)
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
